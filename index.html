@@ -1,0 +1,1142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kurdistan Oak — Interactive Poster Companion | University of Sulaimani</title>
+<meta name="description" content="Interactive digital companion to the scientific poster: Anatomical and Ecological Adaptations of Kurdistan Oak (Quercus aegilops & Quercus infectoria), University of Sulaimani.">
+<style>
+  :root {
+    --forest: #1F3D2B;
+    --forest-deep: #152B1E;
+    --mid: #2E6B45;
+    --pistachio-top: #C7D5B3;
+    --pistachio-mid: #BACBA3;
+    --pistachio-bot: #ACBF93;
+    --oak: #8B5A2B;
+    --oak-dark: #6D441E;
+    --gold: #B88B36;
+    --card: #F7F1E3;
+    --panel: #EFE7D4;
+    --border: #CFC6AE;
+    --ink: #241F15;
+    --muted: #524A3A;
+    --sage-tint: #E5EEDB;
+    --font-serif: Georgia, Cambria, "Times New Roman", serif;
+    --font-sans: "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: var(--font-sans);
+    background: linear-gradient(180deg, var(--pistachio-top) 0%, var(--pistachio-mid) 45%, var(--pistachio-bot) 100%);
+    background-attachment: fixed;
+    color: var(--ink);
+    line-height: 1.55;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+  .sp { font-family: var(--font-serif); font-style: italic; }
+
+  /* ── TOP STICKY NAV ──────────────────────────────────── */
+  .topnav {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    background: rgba(21, 43, 30, 0.94);
+    backdrop-filter: blur(10px);
+    border-bottom: 2px solid var(--gold);
+    padding: 10px 16px;
+  }
+  .topnav-inner {
+    max-width: 1060px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #F7F1E3;
+    text-decoration: none;
+    font-family: var(--font-serif);
+    font-weight: 700;
+    font-size: 1rem;
+  }
+  .brand img {
+    width: 34px;
+    height: auto;
+    background: #F7F1E3;
+    padding: 3px;
+    border-radius: 7px;
+  }
+  .nav-links {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .nav-links a {
+    color: #E7EFE4;
+    text-decoration: none;
+    font-size: 0.82rem;
+    font-weight: 600;
+    padding: 6px 11px;
+    border-radius: 999px;
+    background: rgba(247, 241, 227, 0.1);
+    transition: background 0.18s, color 0.18s;
+  }
+  .nav-links a:hover {
+    background: var(--gold);
+    color: #152B1E;
+  }
+
+  /* ── CONTAINER ───────────────────────────────────────── */
+  .wrap {
+    max-width: 1060px;
+    margin: 0 auto;
+    padding: 20px 16px 48px;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+
+  /* ── HERO CARD ───────────────────────────────────────── */
+  .hero {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-top: 5px solid var(--forest);
+    border-radius: 18px;
+    padding: 24px 20px;
+    box-shadow: 0 10px 28px rgba(31, 61, 43, 0.14);
+    text-align: center;
+  }
+  .hero-logo {
+    width: 92px;
+    height: auto;
+    margin: 0 auto 12px;
+    display: block;
+    filter: drop-shadow(0 3px 6px rgba(31,61,43,0.18));
+  }
+  .hero-eyebrow {
+    display: inline-block;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--oak-dark);
+    background: var(--panel);
+    border: 1px solid var(--border);
+    padding: 4px 12px;
+    border-radius: 999px;
+    margin-bottom: 10px;
+  }
+  .hero h1 {
+    font-family: var(--font-serif);
+    font-size: clamp(1.55rem, 4vw, 2.45rem);
+    color: var(--forest);
+    line-height: 1.15;
+    letter-spacing: 0.01em;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+  .hero-species {
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-size: clamp(1.08rem, 2.5vw, 1.45rem);
+    color: var(--mid);
+    margin-bottom: 16px;
+  }
+  .credits-box {
+    background: var(--panel);
+    border: 1px solid #C5B99E;
+    border-top: 3px solid var(--gold);
+    border-radius: 12px;
+    padding: 13px 16px;
+    max-width: 780px;
+    margin: 0 auto 18px;
+    font-size: 0.94rem;
+    line-height: 1.5;
+  }
+  .credits-box .lbl {
+    font-weight: 700;
+    font-size: 0.78rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--oak-dark);
+    margin-right: 5px;
+  }
+  .credits-box strong { color: var(--forest); }
+  .credits-box .affil {
+    margin-top: 6px;
+    padding-top: 6px;
+    border-top: 1px solid #D5C9AE;
+    font-size: 0.86rem;
+    color: var(--muted);
+  }
+  .hero-actions {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 10px 18px;
+    border-radius: 10px;
+    font-weight: 700;
+    font-size: 0.88rem;
+    text-decoration: none;
+    cursor: pointer;
+    border: none;
+    transition: transform 0.14s, box-shadow 0.14s, background 0.14s;
+  }
+  .btn:active { transform: scale(0.98); }
+  .btn-primary {
+    background: var(--forest);
+    color: #F7F1E3;
+    box-shadow: 0 4px 12px rgba(31, 61, 43, 0.22);
+  }
+  .btn-primary:hover { background: var(--mid); }
+  .btn-secondary {
+    background: var(--panel);
+    color: var(--forest);
+    border: 1.5px solid var(--forest);
+  }
+  .btn-secondary:hover { background: var(--sage-tint); }
+  .btn-oak {
+    background: var(--oak);
+    color: #F7F1E3;
+  }
+  .btn-oak:hover { background: var(--oak-dark); }
+
+  /* ── SECTION CARDS ───────────────────────────────────── */
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 22px 18px;
+    box-shadow: 0 8px 24px rgba(31, 61, 43, 0.11);
+    min-width: 0;
+    width: 100%;
+  }
+  .sec-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding-bottom: 10px;
+    margin-bottom: 16px;
+    border-bottom: 2px solid var(--gold);
+  }
+  .sec-head h2 {
+    font-family: var(--font-serif);
+    font-size: clamp(1.25rem, 2.8vw, 1.55rem);
+    color: var(--forest);
+  }
+  .sec-head .hint {
+    font-size: 0.82rem;
+    color: var(--oak-dark);
+    font-weight: 600;
+  }
+
+  /* ── INTERACTIVE SPECIMEN EXPLORER ───────────────────── */
+  .explorer-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 18px;
+    align-items: start;
+  }
+  .explorer-grid > * { min-width: 0; }
+  @media (min-width: 780px) {
+    .explorer-grid {
+      grid-template-columns: 380px 1fr;
+      gap: 24px;
+    }
+  }
+  .specimen-stage {
+    position: relative;
+    background: linear-gradient(180deg, #C7D5B3 0%, #B4C69B 100%);
+    border: 1px solid #A4B68C;
+    border-radius: 14px;
+    padding: 14px;
+    overflow: hidden;
+  }
+  .specimen-inner {
+    position: relative;
+    width: 100%;
+    max-width: 340px;
+    margin: 0 auto;
+  }
+  .specimen-inner img {
+    width: 100%;
+    height: auto;
+    display: block;
+    user-select: none;
+  }
+  .pin {
+    position: absolute;
+    transform: translate(-50%, -50%);
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    border: 2.5px solid #F7F1E3;
+    background: var(--forest);
+    color: #F7F1E3;
+    font-weight: 800;
+    font-size: 0.8rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 3px 10px rgba(20, 35, 24, 0.45);
+    transition: transform 0.16s, background 0.16s;
+    z-index: 5;
+  }
+  .pin:hover { transform: translate(-50%, -50%) scale(1.14); }
+  .pin.active {
+    background: var(--gold);
+    color: #1A140B;
+    border-color: #1F3D2B;
+    transform: translate(-50%, -50%) scale(1.24);
+    z-index: 8;
+    box-shadow: 0 0 0 5px rgba(184, 139, 54, 0.35), 0 4px 12px rgba(0,0,0,0.4);
+  }
+
+  .detail-panel {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .active-box {
+    background: var(--panel);
+    border: 1px solid #C9BD9F;
+    border-left: 5px solid var(--forest);
+    border-radius: 12px;
+    padding: 18px;
+  }
+  .active-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 6px;
+  }
+  .group-pill {
+    font-size: 0.72rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    background: var(--forest);
+    color: #F7F1E3;
+    padding: 3px 10px;
+    border-radius: 999px;
+  }
+  .group-pill.gold { background: var(--oak); }
+  .active-box h3 {
+    font-family: var(--font-serif);
+    font-size: 1.32rem;
+    color: var(--forest);
+    margin-bottom: 8px;
+  }
+  .active-box p {
+    font-size: 0.98rem;
+    line-height: 1.55;
+    color: var(--ink);
+    margin-bottom: 12px;
+  }
+  .active-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding-top: 10px;
+    border-top: 1px solid #D4C8AE;
+  }
+  .cite-links {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .cite-chip {
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--forest);
+    background: var(--sage-tint);
+    border: 1px solid #B6CAA9;
+    padding: 4px 9px;
+    border-radius: 6px;
+    text-decoration: none;
+  }
+  .cite-chip:hover { background: var(--forest); color: #F7F1E3; }
+  .stepper { display: flex; gap: 6px; }
+  .stepper button {
+    background: var(--card);
+    border: 1px solid var(--border);
+    color: var(--forest);
+    font-weight: 700;
+    padding: 5px 12px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 0.82rem;
+  }
+  .stepper button:hover { background: var(--forest); color: #F7F1E3; }
+
+  .topic-pills {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: 8px;
+  }
+  .topic-btn {
+    text-align: left;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 8px 10px;
+    cursor: pointer;
+    font-size: 0.83rem;
+    font-weight: 600;
+    color: var(--ink);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition: border-color 0.15s, background 0.15s;
+  }
+  .topic-btn:hover { background: var(--sage-tint); border-color: var(--mid); }
+  .topic-btn.active {
+    background: var(--forest);
+    color: #F7F1E3;
+    border-color: var(--forest);
+  }
+  .topic-num {
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: var(--panel);
+    color: var(--forest);
+    font-weight: 800;
+    font-size: 0.75rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .topic-btn.active .topic-num { background: var(--gold); color: #1A140B; }
+
+  /* ── DATA BARS + SPECIES COMPARISON TABLE ────────────── */
+  .bars-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 12px;
+    margin-bottom: 18px;
+  }
+  .bar-card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 12px 14px;
+  }
+  .bar-card h4 {
+    font-size: 0.82rem;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--forest);
+    margin-bottom: 8px;
+  }
+  .bar-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.82rem;
+    margin-bottom: 6px;
+  }
+  .bar-row:last-child { margin-bottom: 0; }
+  .bar-lbl { width: 58px; color: var(--muted); font-weight: 600; }
+  .bar-track {
+    flex: 1;
+    height: 10px;
+    background: #DFD7C4;
+    border-radius: 999px;
+    overflow: hidden;
+  }
+  .bar-fill { height: 100%; border-radius: 999px; }
+  .bar-fill.h { background: var(--mid); }
+  .bar-fill.d { background: var(--oak); }
+  .bar-val { width: 76px; text-align: right; font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+  .table-scroll { width: 100%; max-width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; border-radius: 12px; border: 1px solid var(--border); }
+  table.comp {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.88rem;
+    min-width: 520px;
+  }
+  table.comp th {
+    background: var(--forest);
+    color: #F7F1E3;
+    text-align: left;
+    padding: 11px 12px;
+    font-family: var(--font-serif);
+    border-bottom: 3px solid var(--gold);
+  }
+  table.comp td {
+    padding: 10px 12px;
+    border-bottom: 1px solid #DFD7C4;
+    vertical-align: top;
+  }
+  table.comp tbody tr:nth-child(even) td { background: #F1EBDC; }
+  table.comp tbody td:first-child { font-weight: 700; color: var(--forest); width: 22%; }
+
+  /* ── POSTER PREVIEW + DOWNLOADS ──────────────────────── */
+  .poster-preview-wrap {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 18px;
+    align-items: center;
+  }
+  @media (min-width: 720px) {
+    .poster-preview-wrap { grid-template-columns: 320px 1fr; }
+  }
+  .poster-thumb {
+    position: relative;
+    border-radius: 12px;
+    overflow: hidden;
+    border: 2px solid var(--border);
+    box-shadow: 0 8px 20px rgba(31, 61, 43, 0.16);
+    cursor: zoom-in;
+    background: var(--panel);
+  }
+  .poster-thumb img { width: 100%; height: auto; display: block; }
+  .poster-thumb .zoom-badge {
+    position: absolute;
+    bottom: 10px;
+    right: 10px;
+    background: rgba(21, 43, 30, 0.88);
+    color: #F7F1E3;
+    font-size: 0.78rem;
+    font-weight: 700;
+    padding: 5px 10px;
+    border-radius: 8px;
+  }
+  .dl-info h3 {
+    font-family: var(--font-serif);
+    font-size: 1.2rem;
+    color: var(--forest);
+    margin-bottom: 8px;
+  }
+  .dl-info p { font-size: 0.94rem; color: var(--muted); margin-bottom: 14px; }
+  .dl-buttons { display: flex; gap: 10px; flex-wrap: wrap; }
+
+  /* ── REFERENCES LIST ─────────────────────────────────── */
+  .ref-list {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+  @media (min-width: 780px) {
+    .ref-list { grid-template-columns: 1fr 1fr; }
+  }
+  .ref-card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 13px 14px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 10px;
+    transition: border-color 0.2s, box-shadow 0.2s;
+  }
+  .ref-card.highlight {
+    border-color: var(--gold);
+    box-shadow: 0 0 0 3px rgba(184, 139, 54, 0.28);
+  }
+  .ref-card-top { display: flex; gap: 10px; align-items: flex-start; font-size: 0.86rem; line-height: 1.45; }
+  .ref-badge {
+    background: var(--forest);
+    color: #F7F1E3;
+    font-weight: 800;
+    font-size: 0.78rem;
+    min-width: 28px;
+    height: 26px;
+    border-radius: 7px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .ref-open {
+    align-self: flex-start;
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--oak-dark);
+    text-decoration: none;
+    background: var(--card);
+    border: 1px solid #C8B99B;
+    padding: 5px 11px;
+    border-radius: 8px;
+    transition: background 0.15s, color 0.15s;
+  }
+  .ref-open:hover { background: var(--forest); color: #F7F1E3; border-color: var(--forest); }
+
+  /* ── QUICK QUIZ ──────────────────────────────────────── */
+  .quiz-list { display: flex; flex-direction: column; gap: 14px; }
+  .q-card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 14px 16px;
+  }
+  .q-card h4 { font-size: 0.96rem; color: var(--forest); margin-bottom: 10px; }
+  .q-opts { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 8px; }
+  .q-opt {
+    background: var(--card);
+    border: 1.5px solid var(--border);
+    border-radius: 9px;
+    padding: 9px 12px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--ink);
+    text-align: left;
+    cursor: pointer;
+    transition: background 0.15s, border-color 0.15s;
+  }
+  .q-opt:hover:not(:disabled) { background: var(--sage-tint); border-color: var(--mid); }
+  .q-opt.correct { background: #D7EBD7; border-color: #2E6B45; color: #163A22; }
+  .q-opt.wrong { background: #F5DDD5; border-color: #A84A32; color: #5C1F12; }
+  .q-feedback {
+    margin-top: 9px;
+    font-size: 0.84rem;
+    color: var(--muted);
+    display: none;
+  }
+  .q-feedback.show { display: block; }
+
+  /* ── LIGHTBOX MODAL ──────────────────────────────────── */
+  .modal {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    background: rgba(15, 28, 20, 0.92);
+    display: none;
+    flex-direction: column;
+    padding: 14px;
+  }
+  .modal.open { display: flex; }
+  .modal-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    color: #F7F1E3;
+    padding-bottom: 10px;
+    gap: 10px;
+  }
+  .modal-controls { display: flex; gap: 8px; }
+  .modal-controls button {
+    background: rgba(247, 241, 227, 0.15);
+    color: #F7F1E3;
+    border: 1px solid rgba(247, 241, 227, 0.35);
+    border-radius: 8px;
+    padding: 6px 12px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .modal-controls button:hover { background: var(--gold); color: #152B1E; }
+  .modal-body {
+    flex: 1;
+    overflow: auto;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+  }
+  .modal-body img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 6px;
+    transform-origin: top center;
+    transition: width 0.15s;
+  }
+
+  /* ── FOOTER ──────────────────────────────────────────── */
+  footer {
+    text-align: center;
+    padding: 18px 16px 30px;
+    font-size: 0.82rem;
+    color: #213818;
+    font-weight: 600;
+  }
+</style>
+</head>
+<body>
+
+<nav class="topnav">
+  <div class="topnav-inner">
+    <a class="brand" href="#top">
+      <img src="assets/uos_logo.png" alt="University of Sulaimani">
+      <span>Kurdistan Oak Companion</span>
+    </a>
+    <div class="nav-links">
+      <a href="#explorer">Specimen</a>
+      <a href="#compare">Compare</a>
+      <a href="#poster">Poster</a>
+      <a href="#references">References</a>
+      <a href="#quiz">Quiz</a>
+    </div>
+  </div>
+</nav>
+
+<main class="wrap" id="top">
+
+  <!-- HERO -->
+  <section class="hero">
+    <img class="hero-logo" src="assets/uos_logo.png" alt="University of Sulaimani Logo">
+    <div class="hero-eyebrow">Digital Poster Companion · Biology Department</div>
+    <h1>Anatomical and Ecological Adaptations of Kurdistan Oak</h1>
+    <div class="hero-species">(Quercus aegilops &amp; Quercus infectoria)</div>
+
+    <div class="credits-box">
+      <div><span class="lbl">Prepared by:</span><strong>Sozy Bahadin, Gashbin Muhammad, Rozhyar Yadgar, Shoxan Rzgar, Hany Farwq</strong></div>
+      <div><span class="lbl">Supervised by:</span><strong>Sakar Yaseen &amp; Dana Omer</strong></div>
+      <div class="affil">Biology Department · College of Education · University of Sulaimani · 2026</div>
+    </div>
+
+    <div class="hero-actions">
+      <a class="btn btn-primary" href="#explorer">Explore Interactive Oak</a>
+      <a class="btn btn-secondary" href="#references">Open All 8 References</a>
+      <a class="btn btn-oak" href="assets/Kurdistan_Oak_Poster_80x100cm_Specimen.pdf" download>Download 80×100 cm PDF</a>
+    </div>
+  </section>
+
+  <!-- INTERACTIVE OAK SPECIMEN EXPLORER -->
+  <section class="card" id="explorer">
+    <div class="sec-head">
+      <h2>1. Interactive Oak Specimen Explorer</h2>
+      <span class="hint">Tap any numbered pin (1–10) to inspect its anatomy &amp; sources</span>
+    </div>
+
+    <div class="explorer-grid">
+      <div class="specimen-stage">
+        <div class="specimen-inner" id="specimenContainer">
+          <img src="assets/oak_specimen.webp" alt="Realistic Kurdistan Oak Botanical Specimen">
+          <!-- Pins injected by JS -->
+        </div>
+      </div>
+
+      <div class="detail-panel">
+        <div class="active-box" id="activeBox">
+          <div class="active-meta">
+            <span class="group-pill" id="activeGroup">Crown: Leaf &amp; Fruit</span>
+            <span style="font-size:0.8rem;font-weight:700;color:var(--muted);" id="activeCounter">1 / 10</span>
+          </div>
+          <h3 id="activeTitle">Species &amp; Habitat</h3>
+          <p id="activeText"></p>
+          <div class="active-footer">
+            <div class="cite-links" id="activeCites"></div>
+            <div class="stepper">
+              <button type="button" id="prevBtn">← Prev</button>
+              <button type="button" id="nextBtn">Next →</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="topic-pills" id="topicPills"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SPECIES COMPARISON + XYLEM DATA -->
+  <section class="card" id="compare">
+    <div class="sec-head">
+      <h2>2. Species Comparison &amp; Xylem Response Data</h2>
+      <span class="hint">Verified peer-reviewed measurements</span>
+    </div>
+
+    <div class="bars-grid">
+      <div class="bar-card">
+        <h4>Earlywood Vessel Dia. [3]</h4>
+        <div class="bar-row"><span class="bar-lbl">Healthy</span><div class="bar-track"><div class="bar-fill h" style="width:97%"></div></div><span class="bar-val">291 µm</span></div>
+        <div class="bar-row"><span class="bar-lbl">Declined</span><div class="bar-track"><div class="bar-fill d" style="width:57%"></div></div><span class="bar-val">172 µm</span></div>
+      </div>
+      <div class="bar-card">
+        <h4>Annual Ring Width [3]</h4>
+        <div class="bar-row"><span class="bar-lbl">Healthy</span><div class="bar-track"><div class="bar-fill h" style="width:95%"></div></div><span class="bar-val">2.38 mm</span></div>
+        <div class="bar-row"><span class="bar-lbl">Declined</span><div class="bar-track"><div class="bar-fill d" style="width:31%"></div></div><span class="bar-val">0.78 mm</span></div>
+      </div>
+      <div class="bar-card">
+        <h4>Fiber Wall Thickness [2]</h4>
+        <div class="bar-row"><span class="bar-lbl">Healthy</span><div class="bar-track"><div class="bar-fill h" style="width:62%"></div></div><span class="bar-val">5.2–9.6 µm</span></div>
+        <div class="bar-row"><span class="bar-lbl">Declined</span><div class="bar-track"><div class="bar-fill d" style="width:94%"></div></div><span class="bar-val">9.3–11.5 µm</span></div>
+      </div>
+      <div class="bar-card">
+        <h4>Outer Tyloses (Near Bark) [3]</h4>
+        <div class="bar-row"><span class="bar-lbl">Healthy</span><div class="bar-track"><div class="bar-fill h" style="width:24%"></div></div><span class="bar-val">0.28 /mm²</span></div>
+        <div class="bar-row"><span class="bar-lbl">Declined</span><div class="bar-track"><div class="bar-fill d" style="width:96%"></div></div><span class="bar-val">1.15 /mm²</span></div>
+      </div>
+    </div>
+
+    <div class="table-scroll">
+      <table class="comp">
+        <thead>
+          <tr>
+            <th>Trait</th>
+            <th><span class="sp">Q. brantii</span> (local “<span class="sp">Q. aegilops</span>”)</th>
+            <th><span class="sp">Q. infectoria</span> (subsp. <span class="sp">veneris</span>)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>Section</td><td>Sect. <span class="sp">Cerris</span> (Valonia / Aegilops group) [4]</td><td>Sect. <span class="sp">Quercus</span> (white oaks) [4]</td></tr>
+          <tr><td>Common Name</td><td>Persian oak / Brant’s oak [4]</td><td>Aleppo oak / Gall oak [4,6]</td></tr>
+          <tr><td>Leaves &amp; Trichomes</td><td>6–10(–15) cm; dense pale stellate &amp; fasciculate hairs beneath [1,4]</td><td>Leathery, 4.4–12.7 cm (subsp. <span class="sp">veneris</span>); glabrous to tomentose [4]</td></tr>
+          <tr><td>Acorn &amp; Cupule</td><td>3–5 cm nut, ½–⅔ enclosed; reflexed apical cupule scales; biennial [4]</td><td>Smaller acorn; tight cupule with swollen appressed scales [4]</td></tr>
+          <tr><td>Wood Anatomy</td><td>Ring-porous; earlywood vessels 283–291 µm (H), density 0.87 g/cm³ [3]</td><td>Ring-porous; white-oak group heartwood tyloses</td></tr>
+          <tr><td>Oak Galls &amp; Tannins</td><td>Tannin-rich cupules (Valonia group) [4]</td><td><span class="sp">Andricus infectorius</span> galls: 34–41% measured tannins (lit. 50–70%) [5,6]</td></tr>
+          <tr><td>Elevation &amp; Role</td><td>350–2,200 m; &gt;50% of Zagros oak forest [1,4]</td><td>Northern Iraq &amp; W Zagros; medicinal, dye, ink &amp; tanning host [5,6]</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ZOOMABLE DIGITAL POSTER -->
+  <section class="card" id="poster">
+    <div class="sec-head">
+      <h2>3. View &amp; Download Full Poster</h2>
+      <span class="hint">Exact 80 × 100 cm print edition</span>
+    </div>
+
+    <div class="poster-preview-wrap">
+      <div class="poster-thumb" id="openPosterBtn" title="Tap to view full screen">
+        <img src="assets/poster_preview.jpg" alt="Full Kurdistan Oak 80x100 cm Poster Preview">
+        <span class="zoom-badge">Tap to Zoom ↗</span>
+      </div>
+      <div class="dl-info">
+        <h3>Take a Digital Copy With You</h3>
+        <p>Tap the poster preview to inspect every diagram and callout up close on your phone, or download the full <strong>80 × 100 cm</strong> vector-sharp PDF for printing and archiving.</p>
+        <div class="dl-buttons">
+          <button type="button" class="btn btn-primary" id="openPosterBtn2">Open Zoomable Viewer</button>
+          <a class="btn btn-oak" href="assets/Kurdistan_Oak_Poster_80x100cm_Specimen.pdf" download>Download Print PDF (14 MB)</a>
+          <a class="btn btn-secondary" href="assets/poster_preview.jpg" download="Kurdistan_Oak_Poster_HD.jpg">Save Mobile HD Image</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ALL 8 CLICKABLE REFERENCES -->
+  <section class="card" id="references">
+    <div class="sec-head">
+      <h2>4. Verified Peer-Reviewed References</h2>
+      <span class="hint">Tap any card to open the original publication</span>
+    </div>
+
+    <div class="ref-list" id="refList"></div>
+  </section>
+
+  <!-- QUICK EXHIBITION QUIZ -->
+  <section class="card" id="quiz">
+    <div class="sec-head">
+      <h2>5. Quick 3-Question Kurdistan Oak Check</h2>
+      <span class="hint">Test what you saw on the poster!</span>
+    </div>
+
+    <div class="quiz-list" id="quizList"></div>
+  </section>
+
+</main>
+
+<footer>
+  Biology Department · College of Education · University of Sulaimani · 2026
+</footer>
+
+<!-- FULL-SCREEN POSTER LIGHTBOX -->
+<div class="modal" id="posterModal" aria-hidden="true">
+  <div class="modal-bar">
+    <strong>Kurdistan Oak Poster (80 × 100 cm)</strong>
+    <div class="modal-controls">
+      <button type="button" id="zoomOut">−</button>
+      <button type="button" id="zoomReset">Fit</button>
+      <button type="button" id="zoomIn">+</button>
+      <button type="button" id="closeModal">Close ✕</button>
+    </div>
+  </div>
+  <div class="modal-body">
+    <img id="modalImg" src="assets/poster_preview.jpg" alt="Zoomable Poster">
+  </div>
+</div>
+
+<script>
+const REFS = [
+  {
+    id: 1,
+    cite: 'Soheili, F., Heydari, M., Woodward, S., & Naji, H. R. (2023). Adaptive mechanism in <em>Quercus brantii</em> Lindl. leaves under climatic differentiation: morphological and anatomical traits. <em>Scientific Reports</em>, 13: 3580.',
+    url: 'https://doi.org/10.1038/s41598-023-30762-1',
+    label: 'Open Paper (DOI) ↗'
+  },
+  {
+    id: 2,
+    cite: 'Soheili, F., Abdul-Hamid, H., Almasi, I., Heydari, M., Tongo, A., Woodward, S., & Naji, H. R. (2023). How tree decline varies the anatomical features in <em>Quercus brantii</em>. <em>Plants</em>, 12(2): 377.',
+    url: 'https://doi.org/10.3390/plants12020377',
+    label: 'Open Paper (DOI) ↗'
+  },
+  {
+    id: 3,
+    cite: 'Soheili, F., Woodward, S., Almasi, I., Abdul-Hamid, H., & Naji, H. R. (2021). Variations in wood density, annual ring width and vessel properties of <em>Quercus brantii</em> affected by crown dieback. <em>Forests</em>, 12(5): 642.',
+    url: 'https://doi.org/10.3390/f12050642',
+    label: 'Open Paper (DOI) ↗'
+  },
+  {
+    id: 4,
+    cite: 'International Dendrology Society (2021). <em>Quercus brantii</em> (Coombes & Cameron) &amp; <em>Quercus infectoria</em>. <em>Trees and Shrubs Online</em>.',
+    url: 'https://www.treesandshrubsonline.org/articles/quercus/quercus-brantii/',
+    label: 'Open Monograph ↗'
+  },
+  {
+    id: 5,
+    cite: 'Bilek, M., Czerniakowski, Z., Kozłowska-Tylingo, K., et al. (2022). Gall nuts <em>Cynips quercusfolii</em> (Linnaeus) and <em>Andricus infectorius</em> (Hartig) as tannin raw materials. <em>Applied Sciences</em>, 12(10): 4840.',
+    url: 'https://doi.org/10.3390/app12104840',
+    label: 'Open Paper (DOI) ↗'
+  },
+  {
+    id: 6,
+    cite: 'Banc, R., Rusu, M. E., Filip, L., & Popa, D.-S. (2023). Phytochemical profiling and biological activities of <em>Quercus</em> sp. galls (oak galls). <em>Plants</em>, 12(22): 3873.',
+    url: 'https://doi.org/10.3390/plants12223873',
+    label: 'Open Paper (DOI) ↗'
+  },
+  {
+    id: 7,
+    cite: 'Ghahramany, L., Azari, S., & Valipour, A. (2025). Assessment of post-fire sprouting in oak species of the Zagros forests, Western Iran. <em>Environmental Monitoring and Assessment</em>, 197(11): 1185.',
+    url: 'https://doi.org/10.1007/s10661-025-14657-4',
+    label: 'Open Paper (DOI) ↗'
+  },
+  {
+    id: 8,
+    cite: 'Mehri, S., Alesheikh, A. A., & Lotfata, A. (2024). Abiotic factors impact on oak forest decline in Lorestan Province, Western Iran. <em>Scientific Reports</em>, 14: 3973.',
+    url: 'https://doi.org/10.1038/s41598-024-54551-6',
+    label: 'Open Paper (DOI) ↗'
+  }
+];
+
+const SPOTS = [
+  {
+    n: 1, u: 66.1, v: 5.2, group: 'Crown: Leaf & Fruit', gold: false,
+    title: 'Species & Habitat',
+    text: '<em>Q. aegilops</em> (locally <em>Q. brantii</em> Lindl.) and <em>Q. infectoria</em> dominate Kurdistan’s oak belt. <em>Q. brantii</em> grows across limestone slopes at 350–2,200 m and forms more than 50% of the Zagros oak forests.',
+    refs: [1, 4]
+  },
+  {
+    n: 2, u: 81.8, v: 17.2, group: 'Crown: Leaf & Fruit', gold: false,
+    title: 'Leaf Anatomy',
+    text: 'Dense stellate and fasciculate non-glandular trichomes cover the abaxial leaf underside. Semi-arid <em>Q. brantii</em> populations show the highest trichome density, thickening the boundary layer, reflecting solar radiation, and cutting water loss.',
+    refs: [1, 4]
+  },
+  {
+    n: 3, u: 77.1, v: 25.1, group: 'Crown: Leaf & Fruit', gold: false,
+    title: 'Acorn (Fruit)',
+    text: '<em>Q. brantii</em> produces a 3–5 cm elliptic nut, ½ to ⅔ enclosed in a thick pubescent cupule with elongated, reflexed apical scales, ripening in its second year. <em>Q. infectoria</em> has smaller acorns with swollen appressed cupule scales.',
+    refs: [4]
+  },
+  {
+    n: 4, u: 63.5, v: 40.1, group: 'Stem, Wood & Gall', gold: true,
+    title: 'Annual Growth Rings',
+    text: 'Concentric rings record tree age and past drought stress. In Zagros <em>Q. brantii</em>, mean annual ring width drops sharply from 2.38 mm in healthy trees to 0.78 mm in declining trees affected by crown dieback.',
+    refs: [3]
+  },
+  {
+    n: 5, u: 77.9, v: 51.2, group: 'Stem, Wood & Gall', gold: true,
+    title: 'Oak Gall',
+    text: 'Induced by the gall wasp <em>Andricus infectorius</em> on <em>Q. infectoria</em> shoots/buds. Pharmacopoeial assays measure 34.4–41.1% tannins (peaking after insect exit; broader literature reports 50–70%), prized for leather tanning, natural dyes, ink, and traditional medicine.',
+    refs: [5, 6]
+  },
+  {
+    n: 6, u: 58.3, v: 57.0, group: 'Stem, Wood & Gall', gold: true,
+    title: 'Vascular Tissues',
+    text: 'Ring-porous xylem relies on wide earlywood vessels (283–291 µm diameter in healthy <em>Q. brantii</em>, narrowing to 172–228 µm in declining trees) to carry most spring sap. Tyloses occlude damaged vessels (rising from 0.28 to 1.15 /mm² near bark in declining trees).',
+    refs: [3]
+  },
+  {
+    n: 7, u: 68.8, v: 66.9, group: 'Stem, Wood & Gall', gold: true,
+    title: 'Bark & Stem',
+    text: 'Thick, deeply fissured bark shields the living cambium from arid heat and fire. In declining trees, xylem fiber walls thicken to 9.3–11.5 µm (vs. 5.2–9.6 µm in healthy wood), increasing mechanical safety against vessel collapse under extreme negative pressure.',
+    refs: [2]
+  },
+  {
+    n: 8, u: 74.2, v: 78.0, group: 'Roots & Resilience', gold: false,
+    title: 'Root Suckering',
+    text: 'Across burnt northern Zagros stands of <em>Q. brantii</em>, <em>Q. infectoria</em>, and <em>Q. libani</em>, more than 90% of post-fire sprouts emerge via root suckering, relying on persistent underground bud banks and robust root systems.',
+    refs: [7]
+  },
+  {
+    n: 9, u: 78.9, v: 85.3, group: 'Roots & Resilience', gold: false,
+    title: 'Drought Endurance',
+    text: 'Zagros oaks survive 4–6 dry months per year across 465–686 mm mean annual precipitation and scorching summer maximums reaching 44.7 °C through integrated hydraulic, foliar, and physiological adjustments.',
+    refs: [1, 2]
+  },
+  {
+    n: 10, u: 52.6, v: 94.6, group: 'Roots & Resilience', gold: false,
+    title: 'Ecological Resilience',
+    text: 'Native oaks stabilize mountain soils and watersheds, yet recurring droughts since 2000, opportunistic charcoal-disease fungi (<em>Biscogniauxia mediterranea</em>), insect pests, and overgrazing caused complete decline of 42,802 ha in Lorestan (2000–2017).',
+    refs: [8]
+  }
+];
+
+const QUIZ = [
+  {
+    q: '1. In Iraqi Kurdistan & Zagros flora, which species is locally called “Quercus aegilops”?',
+    opts: ['Quercus robur (English oak)', 'Quercus brantii Lindl. (Persian / Brant’s oak)', 'Quercus suber (Cork oak)'],
+    ans: 1,
+    exp: 'Correct! In Zagros/Kurdistan flora, “Q. aegilops” refers to Quercus brantii Lindl. (syn. Q. aegilops subsp. brantii), which makes up >50% of Zagros oak forests.'
+  },
+  {
+    q: '2. After a wildfire in Zagros oak stands, what accounts for >90% of new sprouts?',
+    opts: ['Wind-blown acorn seeds', 'Root suckering from underground bud banks', 'Bark adventitious buds'],
+    ans: 1,
+    exp: 'Correct! Ghahramany et al. (2025) showed root suckering supplies >90% of post-fire sprouts across Q. brantii, Q. infectoria, and Q. libani.'
+  },
+  {
+    q: '3. How do declining, drought-stressed Q. brantii stems adapt their wood anatomy?',
+    opts: ['Wider vessels & thinner fiber walls', 'Narrower earlywood vessels, thicker fiber walls & more outer tyloses', 'No change in ring width or vessels'],
+    ans: 1,
+    exp: 'Correct! Soheili et al. (2021, 2023) documented narrower earlywood vessels (172 vs 291 µm), thicker fiber walls (9.3–11.5 µm), and increased tylose occlusion to limit hydraulic collapse.'
+  }
+];
+
+// Build references
+const refList = document.getElementById('refList');
+REFS.forEach(r => {
+  const card = document.createElement('div');
+  card.className = 'ref-card';
+  card.id = 'ref-' + r.id;
+  card.innerHTML = `
+    <div class="ref-card-top">
+      <span class="ref-badge">[${r.id}]</span>
+      <div>${r.cite}</div>
+    </div>
+    <a class="ref-open" href="${r.url}" target="_blank" rel="noopener noreferrer">${r.label}</a>
+  `;
+  refList.appendChild(card);
+});
+
+// Build explorer pins & pills
+const specContainer = document.getElementById('specimenContainer');
+const pillsWrap = document.getElementById('topicPills');
+let currentIdx = 0;
+
+function selectSpot(idx) {
+  currentIdx = (idx + SPOTS.length) % SPOTS.length;
+  const s = SPOTS[currentIdx];
+
+  document.querySelectorAll('.pin').forEach((p, i) => p.classList.toggle('active', i === currentIdx));
+  document.querySelectorAll('.topic-btn').forEach((b, i) => b.classList.toggle('active', i === currentIdx));
+
+  const grp = document.getElementById('activeGroup');
+  grp.textContent = s.group;
+  grp.classList.toggle('gold', s.gold);
+  document.getElementById('activeCounter').textContent = `${s.n} / ${SPOTS.length}`;
+  document.getElementById('activeTitle').textContent = `${s.n}. ${s.title}`;
+  document.getElementById('activeText').innerHTML = s.text;
+
+  const cites = document.getElementById('activeCites');
+  cites.innerHTML = '';
+  s.refs.forEach(rid => {
+    const a = document.createElement('a');
+    a.className = 'cite-chip';
+    a.href = '#ref-' + rid;
+    a.textContent = `Source [${rid}] ↓`;
+    a.addEventListener('click', () => {
+      document.querySelectorAll('.ref-card').forEach(c => c.classList.remove('highlight'));
+      const target = document.getElementById('ref-' + rid);
+      if (target) target.classList.add('highlight');
+    });
+    cites.appendChild(a);
+  });
+}
+
+SPOTS.forEach((s, idx) => {
+  const pin = document.createElement('button');
+  pin.type = 'button';
+  pin.className = 'pin';
+  pin.style.left = s.u + '%';
+  pin.style.top = s.v + '%';
+  pin.textContent = s.n;
+  pin.setAttribute('aria-label', `${s.n}. ${s.title}`);
+  pin.addEventListener('click', () => selectSpot(idx));
+  specContainer.appendChild(pin);
+
+  const btn = document.createElement('button');
+  btn.type = 'button';
+  btn.className = 'topic-btn';
+  btn.innerHTML = `<span class="topic-num">${s.n}</span><span>${s.title}</span>`;
+  btn.addEventListener('click', () => selectSpot(idx));
+  pillsWrap.appendChild(btn);
+});
+
+document.getElementById('prevBtn').addEventListener('click', () => selectSpot(currentIdx - 1));
+document.getElementById('nextBtn').addEventListener('click', () => selectSpot(currentIdx + 1));
+selectSpot(0);
+
+// Build Quiz
+const quizList = document.getElementById('quizList');
+QUIZ.forEach((item, qi) => {
+  const box = document.createElement('div');
+  box.className = 'q-card';
+  box.innerHTML = `<h4>${item.q}</h4><div class="q-opts"></div><p class="q-feedback"></p>`;
+  const optsWrap = box.querySelector('.q-opts');
+  const fb = box.querySelector('.q-feedback');
+  item.opts.forEach((optText, oi) => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'q-opt';
+    b.textContent = optText;
+    b.addEventListener('click', () => {
+      optsWrap.querySelectorAll('.q-opt').forEach((other, idx) => {
+        other.disabled = true;
+        if (idx === item.ans) other.classList.add('correct');
+      });
+      if (oi !== item.ans) b.classList.add('wrong');
+      fb.textContent = item.exp;
+      fb.classList.add('show');
+    });
+    optsWrap.appendChild(b);
+  });
+  quizList.appendChild(box);
+});
+
+// Poster Lightbox Modal
+const modal = document.getElementById('posterModal');
+const modalImg = document.getElementById('modalImg');
+let zoomPct = 100;
+function openModal() {
+  zoomPct = 100;
+  modalImg.style.width = '';
+  modal.classList.add('open');
+  modal.setAttribute('aria-hidden', 'false');
+}
+function closeModal() {
+  modal.classList.remove('open');
+  modal.setAttribute('aria-hidden', 'true');
+}
+document.getElementById('openPosterBtn').addEventListener('click', openModal);
+document.getElementById('openPosterBtn2').addEventListener('click', openModal);
+document.getElementById('closeModal').addEventListener('click', closeModal);
+document.getElementById('zoomIn').addEventListener('click', () => {
+  zoomPct = Math.min(260, zoomPct + 35);
+  modalImg.style.width = zoomPct + '%';
+});
+document.getElementById('zoomOut').addEventListener('click', () => {
+  zoomPct = Math.max(80, zoomPct - 35);
+  modalImg.style.width = zoomPct + '%';
+});
+document.getElementById('zoomReset').addEventListener('click', () => {
+  zoomPct = 100;
+  modalImg.style.width = '';
+});
+modal.addEventListener('click', e => { if (e.target === modal) closeModal(); });
+</script>
+</body>
+</html>
